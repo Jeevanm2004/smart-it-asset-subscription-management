@@ -14,3 +14,5 @@ services:
         sync: false
       - key: APP_TIMEZONE
         value: Asia/Kolkata
+      - key: AUTO_INIT_DB
+        value: "true"
