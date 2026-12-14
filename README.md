@@ -2,7 +2,7 @@
 
 A full-stack internal technology management platform built with **FastAPI (Python)**, **React + TypeScript (Node.js/Vite)**, and **MySQL**. Designed to replace spreadsheets for tracking company-owned IT hardware, employee assignments, recurring software/cloud subscriptions in **INR (₹)**, upcoming renewals/warranty expiries in **IST (`Asia/Kolkata`)**, and technology budgets.
 
-Includes **all core mandatory requirements** plus **all 14 optional bonus features**.
+Includes **all core mandatory requirements** plus **13 optional bonus features** (Auth, RBAC, Histories, CSV Export, QR Codes, Email Reminders, Budget & Variance, Optimization Insights, Automated Tests, Docker Compose, and Swagger/OpenAPI Docs).
 
 ---
 
@@ -17,7 +17,7 @@ Includes **all core mandatory requirements** plus **all 14 optional bonus featur
 7. [REST API Reference](#rest-api-reference)
 8. [IST & INR Business Logic](#ist--inr-business-logic)
 9. [Screenshots](#screenshots)
-10. [Deployment & Known Limitations](#deployment--known-limitations)
+10. [Known Limitations](#known-limitations)
 
 ---
 
@@ -43,7 +43,6 @@ Includes **all core mandatory requirements** plus **all 14 optional bonus featur
 - **Automated API Testing**: `pytest` suite covering business math, IST 30-day boundaries, calendar edge cases, auth/RBAC, histories, QR codes, CSV exports, budget, and reminders.
 - **Docker & Docker Compose**: Multi-container setup (`db`, `backend`, `frontend`) with MySQL healthcheck and auto-seeding.
 - **Swagger / OpenAPI Docs**: Interactive API documentation with JWT `Authorize` button at `/docs` and `/redoc`.
-- **Live Deployment Blueprints**: Ready-to-use `./render.yaml` and `./frontend/vercel.json`.
 
 ---
 
@@ -81,7 +80,6 @@ PayAssured/
 ├── .gitignore
 ├── README.md
 ├── docker-compose.yml
-├── render.yaml
 ├── backend/
 │   ├── Dockerfile
 │   ├── requirements.txt
@@ -117,7 +115,6 @@ PayAssured/
 │   ├── postcss.config.js
 │   ├── tailwind.config.js
 │   ├── tsconfig.json
-│   ├── vercel.json
 │   ├── vite.config.ts
 │   └── src/
 │       ├── App.tsx
@@ -307,14 +304,7 @@ Save the UI screenshots in `./screenshots/` using the filenames below to render 
 
 ---
 
-## Deployment & Known Limitations
+## Known Limitations
 
-### Live Deployment Blueprint
-1. Push this repository to a public GitHub repository (`.env` is gitignored).
-2. **Backend (Render)**: Create a Blueprint using [./render.yaml](./render.yaml), provision a cloud MySQL database (e.g., Railway / Aiven / PlanetScale), run `db/schema.sql` and `db/seed.sql`, and set `DATABASE_URL` and `CORS_ORIGINS`.
-3. **Frontend (Vercel)**: Import the repository with Root Directory set to `frontend` (uses [./frontend/vercel.json](./frontend/vercel.json) for SPA routing) and configure `VITE_API_BASE_URL` to your deployed backend URL.
-
-### Known Limitations
-- **Screenshots**: Capture and place the PNGs listed in [./screenshots/README.md](./screenshots/README.md) into `./screenshots/` before final GitHub submission.
 - **SMTP Email Delivery**: Renewal email reminders run in **dry-run preview mode** until valid `SMTP_HOST`, `SMTP_USERNAME`, and `SMTP_PASSWORD` credentials are provided in `.env`.
 - **Test Database**: `tests/test_api.py` runs against an isolated in-memory SQLite database via SQLAlchemy dependency overrides so tests execute fast without mutating your local MySQL data.

@@ -1,9 +1,6 @@
-from contextlib import asynccontextmanager
-
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.bootstrap import init_and_seed_if_empty
 from app.config import settings
 from app.routers import (
     assets,
@@ -16,14 +13,6 @@ from app.routers import (
     subscriptions,
 )
 
-
-@asynccontextmanager
-async def lifespan(_: FastAPI):
-    if settings.auto_init_db:
-        init_and_seed_if_empty()
-    yield
-
-
 app = FastAPI(
     title="Smart IT Asset & Subscription Management System API",
     description=(
@@ -32,7 +21,6 @@ app = FastAPI(
         "CSV exports, budget tracking, cost optimization insights, and renewal reminders."
     ),
     version="2.0.0",
-    lifespan=lifespan,
 )
 
 app.add_middleware(

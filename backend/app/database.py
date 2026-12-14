@@ -10,11 +10,7 @@ class Base(DeclarativeBase):
 
 
 def _create_engine(url: str):
-    connect_args: dict = {}
-    if url.startswith("sqlite"):
-        connect_args["check_same_thread"] = False
-    elif settings.db_requires_ssl:
-        connect_args["ssl"] = {}
+    connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
     return create_engine(url, pool_pre_ping=True, connect_args=connect_args)
 
 
